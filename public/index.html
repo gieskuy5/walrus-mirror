@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Walrus Mirror — Censorship-Proof Web Archive</title>
+  <meta name="description" content="Archive any webpage permanently on decentralized storage. Immutable. Censorship-proof. Cryptographically proven.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <!-- Particle background -->
+  <canvas id="particles"></canvas>
+  
+  <!-- Cursor trail -->
+  <div class="cursor-dot" id="cursorDot"></div>
+
+  <div class="container">
+    <!-- Header -->
+    <div class="header">
+      <div class="header-eyebrow">
+        <svg class="sui-droplet-icon" viewBox="0 0 24 24" width="12" height="12" fill="currentColor">
+          <path d="M12 2C12 2 5 10.5 5 15a7 7 0 0014 0C19 10.5 12 2 12 2zm0 18a5 5 0 01-5-5c0-3.17 3.75-8.9 5-10.7 1.25 1.8 5 7.53 5 10.7a5 5 0 01-5 5z"/>
+        </svg>
+        decentralized archival protocol — built on sui
+      </div>
+      <h1>Walrus Mirror</h1>
+      <p class="header-sub">Permanent. <strong>Immutable</strong>. Censorship-proof.<br>Archive any webpage with cryptographic proof on <span class="sui-highlight">Sui</span> blockchain.</p>
+      <div class="powered-row">
+        <span class="pill pill-sui">
+          <svg viewBox="0 0 24 24" width="10" height="10" fill="currentColor"><path d="M12 2C12 2 5 10.5 5 15a7 7 0 0014 0C19 10.5 12 2 12 2z"/></svg>
+          SUI NETWORK
+        </span>
+        <span class="pill pill-walrus">🐘 WALRUS STORAGE</span>
+        <span class="pill">TATUM RPC</span>
+        <span class="pill">MOVE LANG</span>
+      </div>
+    </div>
+
+    <!-- Sui Network Stats Bar -->
+    <div class="sui-stats-bar">
+      <div class="sui-stats-item">
+        <span class="sui-stats-label">Network</span>
+        <span class="sui-stats-value">Sui Testnet</span>
+      </div>
+      <div class="sui-stats-divider"></div>
+      <div class="sui-stats-item">
+        <span class="sui-stats-label">Contract</span>
+        <span class="sui-stats-value sui-stats-mono">0x1b95...ce23</span>
+      </div>
+      <div class="sui-stats-divider"></div>
+      <div class="sui-stats-item">
+        <span class="sui-stats-label">ProofNFTs</span>
+        <span class="sui-stats-value" id="nftCount">—</span>
+      </div>
+      <div class="sui-stats-divider"></div>
+      <div class="sui-stats-item">
+        <span class="sui-stats-label">Status</span>
+        <span class="sui-stats-value sui-stats-live"><span class="live-dot"></span>Live</span>
+      </div>
+    </div>
+    
+    <!-- Archive Form -->
+    <div class="archive-card">
+      <div class="section-label">archive a webpage</div>
+      <div class="input-group">
+        <div class="input-wrapper">
+          <input type="url" id="urlInput" placeholder="paste any url..." autocomplete="off" spellcheck="false">
+        </div>
+        <button class="btn-archive" id="archiveBtn" onclick="doArchive()">Archive</button>
+      </div>
+      
+      <!-- Progress Steps -->
+      <div class="progress-steps" id="progressSteps">
+        <div class="step" id="step1">
+          <div class="step-indicator">1</div>
+          <span>Scraping page content + screenshot</span>
+        </div>
+        <div class="step" id="step2">
+          <div class="step-indicator">2</div>
+          <span>Computing SHA-256 hash</span>
+        </div>
+        <div class="step" id="step3">
+          <div class="step-indicator">3</div>
+          <span>Uploading to Walrus decentralized storage</span>
+        </div>
+        <div class="step" id="step4">
+          <div class="step-indicator">
+            <svg viewBox="0 0 24 24" width="10" height="10" fill="currentColor"><path d="M12 2C12 2 5 10.5 5 15a7 7 0 0014 0C19 10.5 12 2 12 2z"/></svg>
+          </div>
+          <span>Minting ProofNFT on Sui blockchain</span>
+        </div>
+      </div>
+
+      <div class="status" id="status"></div>
+      
+      <!-- Proof Result -->
+      <div class="proof-card" id="proofCard">
+        <div class="proof-header">
+          <h3>
+            <svg viewBox="0 0 24 24" width="12" height="12" fill="currentColor" style="vertical-align: -1px;"><path d="M12 2C12 2 5 10.5 5 15a7 7 0 0014 0C19 10.5 12 2 12 2z"/></svg>
+            Archive Proof
+          </h3>
+          <span class="proof-verified">ON-CHAIN ✓</span>
+        </div>
+        <div id="proofContent"></div>
+      </div>
+    </div>
+
+    <!-- How It Works -->
+    <div class="how-section">
+      <div class="section-label">how it works</div>
+      <div class="how-grid">
+        <div class="how-card">
+          <div class="how-icon">📸</div>
+          <div class="how-title">Capture</div>
+          <div class="how-desc">Full HTML + screenshot via headless browser</div>
+        </div>
+        <div class="how-arrow">→</div>
+        <div class="how-card">
+          <div class="how-icon">🐘</div>
+          <div class="how-title">Store</div>
+          <div class="how-desc">Upload to Walrus decentralized storage (5 epochs)</div>
+        </div>
+        <div class="how-arrow">→</div>
+        <div class="how-card how-card-sui">
+          <div class="how-icon">
+            <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor"><path d="M12 2C12 2 5 10.5 5 15a7 7 0 0014 0C19 10.5 12 2 12 2zm0 18a5 5 0 01-5-5c0-3.17 3.75-8.9 5-10.7 1.25 1.8 5 7.53 5 10.7a5 5 0 01-5 5z"/></svg>
+          </div>
+          <div class="how-title">Prove</div>
+          <div class="how-desc">Mint ProofNFT on Sui with blob IDs + SHA-256</div>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Recent Archives -->
+    <div class="recent-section">
+      <div class="recent-header">
+        <h2>Recent Archives</h2>
+        <span class="recent-count" id="recentCount">0 archived</span>
+      </div>
+      <div class="recent-list" id="recentList">
+        <div class="empty-state">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" style="opacity:0.3;margin-bottom:8px;display:block;margin-left:auto;margin-right:auto;"><path d="M12 2C12 2 5 10.5 5 15a7 7 0 0014 0C19 10.5 12 2 12 2z"/></svg>
+          <span>No archives yet — paste a URL above to begin</span>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Footer -->
+    <div class="footer">
+      <div class="footer-sui-badge">
+        <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><path d="M12 2C12 2 5 10.5 5 15a7 7 0 0014 0C19 10.5 12 2 12 2zm0 18a5 5 0 01-5-5c0-3.17 3.75-8.9 5-10.7 1.25 1.8 5 7.53 5 10.7a5 5 0 01-5 5z"/></svg>
+        Built on Sui
+      </div>
+      <p>Built for <a href="https://tatum.io/tatum-x-walrus-hackathon" target="_blank">Tatum × Walrus Hackathon</a> 2026</p>
+      <div class="footer-links">
+        <a href="https://github.com/gieskuy5/walrus-mirror" target="_blank">GitHub</a>
+        <a href="https://suiscan.xyz/testnet/object/0x1b95ce02b27e279ba328ce7f40f2244f23401a795e6353e7bc7a1f8821abce23" target="_blank">SuiScan</a>
+        <a href="https://walrus.xyz" target="_blank">Walrus</a>
+        <a href="/api/health" target="_blank">API</a>
+      </div>
+    </div>
+  </div>
+  
+  <script src="/js/app.js"></script>
+</body>
+</html>

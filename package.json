@@ -1,0 +1,31 @@
+{
+  "name": "walrus-mirror",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Censorship-Proof Web Archive — store any webpage permanently on Walrus decentralized storage with on-chain proof on Sui",
+  "main": "src/server.js",
+  "private": true,
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js"
+  },
+  "keywords": [
+    "walrus",
+    "sui",
+    "tatum",
+    "web-archive",
+    "censorship-proof",
+    "decentralized-storage",
+    "nft"
+  ],
+  "author": "gieskuy5",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "dependencies": {
+    "@mysten/sui": "^1.0.0",
+    "express": "^4.18.2",
+    "puppeteer": "^22.0.0"
+  }
+}
