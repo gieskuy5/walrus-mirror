@@ -160,6 +160,8 @@ The `ProofNFT` is a Sui object containing:
 
 **Deployed on Sui Testnet:** `0x1b95ce02b27e279ba328ce7f40f2244f23401a795e6353e7bc7a1f8821abce23`
 
+**Walrus Sites (frontend on-chain):** `0xac6bf8f97a49afb00490bcb17e5fe423bba71d7bdcdc4dd32527bacac52693c3`
+
 ## 🏆 Hackathon
 
 Built for the [Tatum × Walrus Hackathon](https://tatum.io/tatum-x-walrus-hackathon) 2026.

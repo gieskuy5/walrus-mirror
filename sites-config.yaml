@@ -1,0 +1,10 @@
+default_context: testnet
+contexts:
+  testnet:
+    package: 0x22b8c1496650eb45fbcca0f8f37fae77ed33b7d4eaab4da5f0bb9b62a8708dcb
+    staking_object: 0xbe46180321c30aab2f8b3501e24048377287fa708018a5b7c2792b35fe339ee3
+    general:
+      wallet_env: testnet
+      walrus_context: testnet
+      walrus_binary: /home/ubuntu/.local/bin/walrus
+      walrus_config: /home/ubuntu/.config/walrus/client_config.yaml
